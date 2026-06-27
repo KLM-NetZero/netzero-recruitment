@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KLM Net Zero 2050 — Internship &amp; Thesis Opportunity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --klm-navy:  #00314E;
+    --klm-blue:  #00A1E4;
+    --klm-mid:   #1EABE0;
+    --klm-light: #93D8F1;
+    --klm-dark:  #001F33;
+    --white:     #FFFFFF;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #001828;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 2rem 1rem;
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .flyer {
+    background: var(--klm-navy);
+    width: 100%;
+    max-width: 640px;
+    border-radius: 2px;
+    overflow: hidden;
+    box-shadow: 0 0 80px rgba(0,161,228,0.12);
+  }
+
+  /* TOP BAR */
+  .topbar {
+    background: var(--klm-blue);
+    padding: 10px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .topbar-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--klm-dark);
+    text-transform: uppercase;
+  }
+  .topbar-org {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9.5px;
+    color: var(--klm-dark);
+    opacity: 0.65;
+  }
+
+  /* HERO */
+  .hero {
+    padding: 34px 28px 22px;
+    position: relative;
+  }
+  .crown-bg {
+    position: absolute;
+    right: -10px;
+    top: -10px;
+    width: 160px;
+    height: 160px;
+    opacity: 0.04;
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: var(--klm-light);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    opacity: 0.9;
+  }
+  .hero-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 29px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.18;
+    margin-bottom: 5px;
+  }
+  .hero-title .accent { color: var(--klm-blue); }
+  .hero-sub {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 22px;
+    letter-spacing: 0.04em;
+  }
+
+  /* CURVE */
+  .curve-wrap {
+    width: 100%;
+    height: 88px;
+    position: relative;
+    margin-bottom: 6px;
+  }
+  .curve-lbl {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.06em;
+    position: absolute;
+  }
+  .curve-lbl.left  { left: 0; top: 4px; color: rgba(255,255,255,0.4); }
+  .curve-lbl.right { right: 0; bottom: 14px; color: var(--klm-light); }
+  #curve-svg { width: 100%; height: 78px; overflow: visible; }
+
+  .hero-desc {
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: rgba(255,255,255,0.65);
+    margin-top: 14px;
+  }
+  .hero-desc strong { color: var(--white); font-weight: 500; }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    margin: 0 28px;
+    background: rgba(255,255,255,0.07);
+  }
+
+  /* SECTION LABEL */
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    color: rgba(255,255,255,0.28);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  /* PILLARS */
+  .pillars { padding: 20px 28px; }
+  .pillar-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  @media (max-width: 480px) { .pillar-grid { grid-template-columns: 1fr; } }
+  .pillar {
+    background: rgba(0,161,228,0.07);
+    border: 1px solid rgba(0,161,228,0.14);
+    border-radius: 3px;
+    padding: 11px 13px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .pillar:hover {
+    background: rgba(0,161,228,0.14);
+    border-color: rgba(0,161,228,0.35);
+  }
+  .pillar-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    color: var(--klm-light);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    margin-top: 1px;
+    flex-shrink: 0;
+  }
+  .pillar-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.3;
+    margin-bottom: 3px;
+  }
+  .pillar-desc {
+    font-size: 11px;
+    color: rgba(255,255,255,0.42);
+    line-height: 1.4;
+  }
+
+  /* ROLE */
+  .role-section {
+    padding: 20px 28px;
+    background: rgba(0,161,228,0.06);
+    border-top: 1px solid rgba(0,161,228,0.18);
+    border-bottom: 1px solid rgba(0,161,228,0.18);
+  }
+  .role-title {
+    font-size: 15.5px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 8px;
+    line-height: 1.35;
+  }
+  .role-desc {
+    font-size: 13px;
+    line-height: 1.65;
+    color: rgba(255,255,255,0.62);
+  }
+  .role-desc strong { color: var(--white); font-weight: 500; }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 14px;
+  }
+  .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    padding: 3px 9px;
+    border-radius: 2px;
+    background: rgba(255,255,255,0.06);
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.03em;
+  }
+  .tag.hl {
+    background: rgba(0,161,228,0.18);
+    color: var(--klm-light);
+    border: 1px solid rgba(0,161,228,0.25);
+  }
+
+  /* UNIS */
+  .unis { padding: 20px 28px; }
+  .uni-row { display: flex; flex-direction: column; gap: 7px; }
+  .uni-item { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .uni-name {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--klm-blue);
+    font-weight: 600;
+    min-width: 115px;
+    flex-shrink: 0;
+    line-height: 1.5;
+  }
+  .uni-focus {
+    font-size: 11.5px;
+    color: rgba(255,255,255,0.48);
+    line-height: 1.45;
+  }
+
+  /* OFFER */
+  .offer { padding: 18px 28px 20px; border-top: 1px solid rgba(255,255,255,0.06); }
+  .offer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    margin-top: 10px;
+  }
+  @media (max-width: 400px) { .offer-grid { grid-template-columns: 1fr; } }
+  .offer-item {
+    font-size: 12px;
+    color: rgba(255,255,255,0.58);
+    line-height: 1.45;
+    padding-left: 14px;
+    position: relative;
+  }
+  .offer-item::before {
+    content: '·';
+    position: absolute;
+    left: 0;
+    color: var(--klm-blue);
+    font-size: 16px;
+    line-height: 1.0;
+  }
+
+  /* CTA */
+  .cta {
+    padding: 20px 28px 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    background: rgba(0,0,0,0.15);
+  }
+  .cta-contact {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.6;
+  }
+  .cta-contact strong {
+    display: block;
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 1px;
+  }
+  .cta-contact a {
+    color: var(--klm-light);
+    text-decoration: none;
+    font-size: 12px;
+  }
+  .cta-btn {
+    background: var(--klm-blue);
+    color: var(--white);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s, transform 0.1s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .cta-btn:hover { background: var(--klm-mid); transform: translateY(-1px); }
+
+  /* BOTTOM BAR */
+  .bottombar {
+    background: var(--klm-dark);
+    padding: 9px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .bottombar-text {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.06em;
+  }
+  .klm-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .klm-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--klm-blue);
+    opacity: 1;
+  }
+  .klm-badge-text {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* PROFILE */
+  .profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  @media (max-width: 480px) { .profile-grid { grid-template-columns: 1fr; } }
+  .profile-group {
+    background: rgba(0,161,228,0.05);
+    border: 1px solid rgba(0,161,228,0.12);
+    border-radius: 3px;
+    padding: 12px 14px;
+  }
+  .profile-group-wide {
+    grid-column: 1 / -1;
+  }
+  .profile-group-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: var(--klm-light);
+    text-transform: uppercase;
+    margin-bottom: 9px;
+    opacity: 0.85;
+  }
+  .profile-items { display: flex; flex-direction: column; gap: 6px; }
+  .profile-items-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+  }
+  @media (max-width: 480px) { .profile-items-row { grid-template-columns: 1fr; } }
+  .profile-item {
+    font-size: 11.5px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.5;
+    padding-left: 12px;
+    position: relative;
+  }
+  .profile-item::before {
+    content: '·';
+    position: absolute;
+    left: 0;
+    color: var(--klm-blue);
+    font-size: 14px;
+    line-height: 1.1;
+  }
+
+  /* PRINT — optimised for Chrome "Save as PDF" / A4 */
+  @media print {
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+
+    body {
+      background: #ffffff !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      display: block !important;
+    }
+
+    .flyer {
+      box-shadow: none !important;
+      max-width: 100% !important;
+      width: 100% !important;
+      border-radius: 0 !important;
+    }
+
+    /* Topbar: keep KLM blue solid */
+    .topbar { background: #00A1E4 !important; }
+    .topbar-label,
+    .topbar-org { color: #001F33 !important; opacity: 1 !important; }
+
+    /* Hero: navy background retained */
+    .hero { background: #00314E !important; }
+    .hero-eyebrow { color: #93D8F1 !important; opacity: 1 !important; }
+    .hero-title { color: #ffffff !important; }
+    .hero-title .accent { color: #00A1E4 !important; }
+    .hero-sub { color: rgba(255,255,255,0.6) !important; }
+    .hero-desc { color: rgba(255,255,255,0.8) !important; }
+    .hero-desc strong { color: #ffffff !important; }
+
+    /* Curve: static state — show full curve */
+    #clip-rect { width: 580px !important; }
+    #dot { opacity: 1 !important; r: 4.5 !important; }
+
+    /* Dividers */
+    .divider { background: rgba(255,255,255,0.12) !important; }
+
+    /* Section labels */
+    .section-label { color: rgba(255,255,255,0.45) !important; }
+
+    /* Pillars */
+    .pillars { background: #00314E !important; }
+    .pillar {
+      background: rgba(0,161,228,0.12) !important;
+      border-color: rgba(0,161,228,0.25) !important;
+      break-inside: avoid !important;
+    }
+    .pillar-num { color: #93D8F1 !important; }
+    .pillar-name { color: #ffffff !important; }
+    .pillar-desc { color: rgba(255,255,255,0.65) !important; }
+
+    /* Role section */
+    .role-section {
+      background: rgba(0,161,228,0.10) !important;
+      border-top: 1px solid rgba(0,161,228,0.3) !important;
+      border-bottom: 1px solid rgba(0,161,228,0.3) !important;
+    }
+    .role-title { color: #ffffff !important; }
+    .role-desc { color: rgba(255,255,255,0.78) !important; }
+    .role-desc strong { color: #ffffff !important; }
+
+    /* Tags */
+    .tag { background: rgba(255,255,255,0.1) !important; color: rgba(255,255,255,0.7) !important; }
+    .tag.hl {
+      background: rgba(0,161,228,0.22) !important;
+      color: #93D8F1 !important;
+      border-color: rgba(0,161,228,0.4) !important;
+    }
+
+    /* Profile section */
+    .unis { background: #00314E !important; }
+    .profile-group {
+      background: rgba(0,161,228,0.08) !important;
+      border-color: rgba(0,161,228,0.22) !important;
+      break-inside: avoid !important;
+    }
+    .profile-group-title { color: #93D8F1 !important; opacity: 1 !important; }
+    .profile-item { color: rgba(255,255,255,0.78) !important; }
+    .profile-item::before { color: #00A1E4 !important; }
+
+    /* Offer */
+    .offer { background: #00314E !important; border-top-color: rgba(255,255,255,0.1) !important; }
+    .offer-item { color: rgba(255,255,255,0.75) !important; }
+    .offer-item::before { color: #00A1E4 !important; }
+
+    /* CTA */
+    .cta { background: rgba(0,0,0,0.25) !important; }
+    .cta-contact { color: rgba(255,255,255,0.65) !important; }
+    .cta-contact strong { color: #ffffff !important; }
+    .cta-contact a { color: #93D8F1 !important; }
+    .cta-btn {
+      background: #00A1E4 !important;
+      color: #ffffff !important;
+      border-radius: 2px !important;
+      padding: 10px 18px !important;
+    }
+
+    /* Bottombar */
+    .bottombar { background: #001F33 !important; }
+    .bottombar-text { color: rgba(255,255,255,0.55) !important; }
+    .klm-dot { background: #00A1E4 !important; opacity: 1 !important; }
+    .klm-badge-text { color: rgba(255,255,255,0.55) !important; }
+
+    /* No page breaks inside cards */
+    .pillar-grid,
+    .profile-grid,
+    .offer-grid { break-inside: avoid !important; }
+  }
+</style>
+</head>
+<body>
+<div class="flyer">
+
+  <div class="topbar">
+    <span class="topbar-label">Internship · Thesis opportunity</span>
+    <span class="topbar-org">Future of Travel team · Net Zero Aviation 2050</span>
+  </div>
+
+  <div class="hero">
+    <svg class="crown-bg" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+      <circle cx="100" cy="100" r="90" stroke="white" stroke-width="1"/>
+      <circle cx="100" cy="100" r="60" stroke="white" stroke-width="1"/>
+      <line x1="100" y1="10" x2="100" y2="190" stroke="white" stroke-width="1"/>
+      <line x1="10" y1="100" x2="190" y2="100" stroke="white" stroke-width="1"/>
+    </svg>
+
+    <div class="hero-eyebrow">Mathematical modelling &amp; data science</div>
+    <div class="hero-title">
+      Model the journey<br>to <span class="accent">net zero.</span>
+    </div>
+    <div class="hero-sub">// aviation &nbsp;·&nbsp; 2026 → 2050</div>
+
+    <div class="curve-wrap" role="img" aria-label="Animated CO₂ curve from 12 megatonnes today to net zero in 2050">
+      <span class="curve-lbl left">12 Mt CO₂ today</span>
+      <svg id="curve-svg" viewBox="0 0 580 78" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="cg" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0%"   stop-color="rgba(255,255,255,0.35)"/>
+            <stop offset="60%"  stop-color="#1EABE0"/>
+            <stop offset="100%" stop-color="#00A1E4"/>
+          </linearGradient>
+          <linearGradient id="fillGrad" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%"   stop-color="#00A1E4" stop-opacity="0.12"/>
+            <stop offset="100%" stop-color="#00A1E4" stop-opacity="0"/>
+          </linearGradient>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="2" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <clipPath id="clip">
+            <rect id="clip-rect" x="0" y="0" width="0" height="78"/>
+          </clipPath>
+        </defs>
+        <line x1="0" y1="20" x2="580" y2="20" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+        <line x1="0" y1="40" x2="580" y2="40" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+        <line x1="0" y1="60" x2="580" y2="60" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+        <line x1="0" y1="68" x2="580" y2="68" stroke="rgba(0,161,228,0.18)" stroke-width="1" stroke-dasharray="5 4"/>
+        <path d="M 0,8 C 60,9 110,14 160,22 S 250,42 310,54 S 420,66 580,68 L 580,78 L 0,78 Z"
+              fill="url(#fillGrad)" clip-path="url(#clip)"/>
+        <path id="curve-path"
+              d="M 0,8 C 60,9 110,14 160,22 S 250,42 310,54 S 420,66 580,68"
+              fill="none" stroke="url(#cg)" stroke-width="2.5"
+              stroke-linecap="round" filter="url(#glow)" clip-path="url(#clip)"/>
+        <text x="2"   y="77" fill="rgba(255,255,255,0.22)" font-size="8" font-family="IBM Plex Mono">2026</text>
+        <text x="135" y="77" fill="rgba(255,255,255,0.22)" font-size="8" font-family="IBM Plex Mono">2032</text>
+        <text x="285" y="77" fill="rgba(255,255,255,0.22)" font-size="8" font-family="IBM Plex Mono">2040</text>
+        <text x="524" y="77" fill="rgba(255,255,255,0.22)" font-size="8" font-family="IBM Plex Mono">2050</text>
+        <circle id="dot" cx="0" cy="8" r="4.5" fill="#00A1E4" opacity="0" filter="url(#glow)"/>
+      </svg>
+      <span class="curve-lbl right">net zero 2050</span>
+    </div>
+
+    <p class="hero-desc">
+      KLM is building a simulation tool that models the pathway to net-zero emissions in 2050, pillar by pillar, year by year.
+      <strong>You build the mathematical heart of that model.</strong>
+    </p>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="pillars">
+    <div class="section-label">The four pillars of the model</div>
+    <div class="pillar-grid">
+      <div class="pillar">
+        <div class="pillar-num">P1</div>
+        <div>
+          <div class="pillar-name">Intermodality</div>
+          <div class="pillar-desc">Trains replacing flights: network optimisation and behaviour modelling</div>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">P2</div>
+        <div>
+          <div class="pillar-name">Zero-emission flying</div>
+          <div class="pillar-desc">Hydrogen and electric: technology adoption curves and TRL progression</div>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">P3</div>
+        <div>
+          <div class="pillar-name">(e-)SAF</div>
+          <div class="pillar-desc">Sustainable fuel: price dynamics, supply-demand and regulatory scenarios</div>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">P4</div>
+        <div>
+          <div class="pillar-name">Carbon removal</div>
+          <div class="pillar-desc">CDR as residual closure: cost curves, SBTi compliance and portfolio optimisation</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="role-section">
+    <div class="section-label">What you will do</div>
+    <div class="role-title">Build a system-dynamics model that describes four uncertain worlds simultaneously</div>
+    <p class="role-desc">
+      You design mathematical sub-models for each pillar, link them through shared variables such as CO₂ reduction, cost and timing, and validate them against market data and regulatory scenarios. The result is an interactive platform on which <strong>management makes direct decisions</strong> involving billions of euros in investment.
+    </p>
+    <div class="tags">
+      <span class="tag hl">System dynamics</span>
+      <span class="tag hl">Stochastic modelling</span>
+      <span class="tag hl">Data science</span>
+      <span class="tag">ODE / PDE</span>
+      <span class="tag">Uncertainty analysis</span>
+      <span class="tag">Bayesian inference</span>
+      <span class="tag">Python / Julia</span>
+      <span class="tag">Scenario analysis</span>
+    </div>
+  </div>
+
+  <div class="unis">
+    <div class="section-label">Your profile: we are looking for</div>
+    <div class="profile-grid">
+
+      <div class="profile-group">
+        <div class="profile-group-title">Technical skills</div>
+        <div class="profile-items">
+          <div class="profile-item">Strong foundation in applied mathematics at MSc level; systems dynamics, differential equations or optimisation</div>
+          <div class="profile-item">Comfortable working with real-world data: messy, incomplete and multi-source</div>
+          <div class="profile-item">Proficiency in Python or Julia; experience with simulation frameworks is a plus</div>
+          <div class="profile-item">Familiarity with uncertainty quantification and sensitivity analysis</div>
+        </div>
+      </div>
+
+      <div class="profile-group">
+        <div class="profile-group-title">Competencies</div>
+        <div class="profile-items">
+          <div class="profile-item">You think in models but communicate in plain language, you are able to translate complex output into decisions</div>
+          <div class="profile-item">Intellectually curious about how the energy transition actually works, not just in theory</div>
+          <div class="profile-item">Comfortable with ambiguity: the problem is not fully defined, and that is part of the job</div>
+          <div class="profile-item">Works independently but asks for help before getting stuck</div>
+        </div>
+      </div>
+
+      <div class="profile-group profile-group-wide">
+        <div class="profile-group-title">Context fit</div>
+        <div class="profile-items profile-items-row">
+          <div class="profile-item">Final-year BSc or MSc in Applied Mathematics, Data Science, Computational Science or a related quantitative discipline</div>
+          <div class="profile-item">Available for at least 5 months, starting mid-2026 or earlier</div>
+          <div class="profile-item">No aviation background required, we will introduce you to the domain</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="offer">
+    <div class="section-label">What we offer</div>
+    <div class="offer-grid">
+      <div class="offer-item">Paid internship or thesis allowance</div>
+      <div class="offer-item">Direct access to C-suite data</div>
+      <div class="offer-item">Supervision by senior specialists</div>
+      <div class="offer-item">Publication opportunity in journal or conference</div>
+      <div class="offer-item">Hybrid working: Amstelveen or remote</div>
+      <div class="offer-item">Impact you can actually calculate</div>
+    </div>
+  </div>
+
+  <div class="cta">
+    <div class="cta-contact">
+      <strong>Henk Smeenk</strong>
+      Project Lead Carbon Dioxide Removal | Net Zero 2050<br>
+      <a href="mailto:henk.smeenk@klm.com">henk.smeenk@klm.com</a>
+    </div>
+    <a href="mailto:henk.smeenk@klm.com?subject=Internship%2FThesis%20Net%20Zero%20Simulation%20Tool&body=Dear%20Mr%20Smeenk%2C%0A%0APlease%20find%20my%20application%20for%20the%20internship%2Fthesis%20position%20on%20the%20Net%20Zero%20simulation%20tool.%0A%0AKind%20regards%2C" class="cta-btn">
+      Apply now →
+    </a>
+  </div>
+
+  <div class="bottombar">
+    <span class="bottombar-text">KLM Royal Dutch Airlines · Future of Travel team · Net Zero Aviation 2050 · 2026</span>
+    <div class="klm-badge">
+      <div class="klm-dot"></div>
+      <span class="klm-badge-text">KLM · 2026</span>
+    </div>
+  </div>
+
+</div>
+
+<script>
+window.addEventListener('load', () => {
+  const clipRect = document.getElementById('clip-rect');
+  const dot = document.getElementById('dot');
+  const totalW = 580;
+  const duration = 2400;
+  let start = null;
+
+  const pts = [
+    [0,8],[40,8.5],[80,11],[120,17],[160,22],
+    [200,30],[240,40],[280,50],[310,54],
+    [360,60],[410,65],[470,67],[540,68],[580,68]
+  ];
+
+  function getPoint(t) {
+    const idx = t * (pts.length - 1);
+    const lo = Math.floor(idx);
+    const hi = Math.min(lo + 1, pts.length - 1);
+    const f = idx - lo;
+    return [pts[lo][0] + (pts[hi][0]-pts[lo][0])*f, pts[lo][1] + (pts[hi][1]-pts[lo][1])*f];
+  }
+
+  function ease(p) {
+    return p < 0.5 ? 4*p*p*p : 1 - Math.pow(-2*p+2,3)/2;
+  }
+
+  function animate(ts) {
+    if (!start) start = ts;
+    const raw = Math.min((ts - start) / duration, 1);
+    const p = ease(raw);
+    clipRect.setAttribute('width', p * totalW);
+    const [x, y] = getPoint(p);
+    dot.setAttribute('cx', x);
+    dot.setAttribute('cy', y);
+    dot.setAttribute('opacity', raw > 0.05 ? Math.min(1, (raw-0.05)/0.1) : 0);
+    if (raw < 1) {
+      requestAnimationFrame(animate);
+    } else {
+      // pulse at net zero endpoint
+      let t2 = 0;
+      function pulse(ts2) {
+        if (!t2) t2 = ts2;
+        const p2 = ((ts2-t2) % 1200) / 1200;
+        const s = Math.sin(p2 * Math.PI);
+        dot.setAttribute('r', 4.5 + s * 3);
+        dot.setAttribute('opacity', 0.6 + s * 0.4);
+        requestAnimationFrame(pulse);
+      }
+      requestAnimationFrame(pulse);
+    }
+  }
+
+  setTimeout(() => requestAnimationFrame(animate), 350);
+});
+</script>
+</body>
+</html>
